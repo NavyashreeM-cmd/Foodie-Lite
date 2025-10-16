@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar {
+      background: #333;
+      padding: 15px;
+      text-align: center;
+    }
+    .navbar a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .navbar a:hover {
+      color: #ff9800;
+    }
+
+    .profile-container {
+      max-width: 600px;
+      margin: 50px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .profile-info {
+      margin-top: 20px;
+    }
+    .profile-info p {
+      font-size: 18px;
+      margin: 10px 0;
+    }
+
+    .highlight {
+      font-weight: bold;
+      color: #2196f3;
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="cart.html">Cart</a>
+    <a href="orders.html">Orders</a>
+  </div>
+
+  <div class="profile-container">
+    <h1>Your Profile</h1>
+    <div class="profile-info">
+      <p>Name: <span id="userName" class="highlight"></span></p>
+      <p>Email: <span id="userEmail" class="highlight"></span></p>
+      <p>Orders: <span id="userOrders" class="highlight">0</span></p>
+    </div>
+  </div>
+   <center><button id="logoutBtn" style="margin-top:20px; background:#f44336; color:white; padding:10px 20px; border:none; border-radius:5px; cursor:pointer;">
+  Logout
+   </button>
+   </center>
+
+<script>
+  // ✅ Get user data from localStorage (saved at login)
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  if (user) {
+    document.getElementById("userName").innerText = user.name;
+    document.getElementById("userEmail").innerText = user.email;
+  } else {
+    // if no user found, force login
+    window.location.href = "login.html";
+  }
+
+  document.getElementById("logoutBtn").addEventListener("click", function() {
+    localStorage.removeItem("user");
+    window.location.href = "login.html"; // redirect to login
+  });
+</script>
+
+</body>
+</html>

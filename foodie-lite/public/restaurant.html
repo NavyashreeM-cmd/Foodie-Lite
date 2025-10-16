@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Restaurant • Foodie-Lite</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="/">🍴 Foodie-Lite</a>
+    <div class="nav-right">
+      <a href="/orders.html">My Orders</a>
+      <a href="/login.html">Login</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div id="rinfo"></div>
+    <h2 class="page-title">Menu</h2>
+    <div id="menu" class="grid"></div>
+  </div>
+
+  <script>
+    async function api(url, opts={ method:'GET'}) {
+      const res = await fetch(url, { ...opts, credentials:'include', headers:{ 'Content-Type':'application/json' }, body: opts.body ? JSON.stringify(opts.body) : undefined });
+      return res.json();
+    }
+    function q(k){ return new URLSearchParams(location.search).get(k); }
+    let cart = JSON.parse(localStorage.getItem('cart')||'{"restaurantId":null,"items":[]}');
+
+    function saveCart(){ localStorage.setItem('cart', JSON.stringify(cart)); }
+
+    async function load(){
+      const rid = q('rid'); if(!rid){ document.getElementById('rinfo').innerHTML = '<p>Restaurant not found</p>'; return; }
+      const r = await api('/api/restaurants/'+rid);
+      document.getElementById('rinfo').innerHTML = `<h1>${r.name}</h1><p>${r.description||''}</p>`;
+      const items = await api('/api/menu/by-restaurant/'+rid);
+      document.getElementById('menu').innerHTML = items.map(i=>`
+        <div class="card">
+          <img class="card-img" src="${i.imageUrl||'https://picsum.photos/seed/item'+i._id.slice(-4)+'/600/300'}" />
+          <div class="card-body">
+            <h3>${i.name}</h3><p class="muted">${i.description||''}</p>
+            <div class="meta"><span class="price">₹${i.price}</span><button class="btn" data-item='${JSON.stringify(i)}'>Add</button></div>
+          </div>
+        </div>`).join('');
+      document.querySelectorAll('.btn').forEach(b=>{
+        b.addEventListener('click', ()=>{
+          const item = JSON.parse(b.dataset.item);
+          if(cart.restaurantId && cart.restaurantId !== rid){
+            if(!confirm('Cart contains items from another restaurant. Clear cart?')) return;
+            cart = { restaurantId:null, items:[] };
+          }
+          cart.restaurantId = rid;
+          const exists = cart.items.find(x=>x.menuItem===item._id);
+          if(exists) exists.qty++;
+          else cart.items.push({ menuItem:item._id, name:item.name, price:item.price, qty:1 });
+          saveCart();
+          alert('Added to cart');
+        });
+      });
+    }
+    load();
+  </script>
+</body>
+</html>

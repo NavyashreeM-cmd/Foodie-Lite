@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant App</title>
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+  <!-- Navbar -->
+<nav class="navbar">
+  <ul>
+    <li><a href="login.html">Login</a></li>
+    <li><a href="signup.html">Sign Up</a></li>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="cart.html">Cart</a></li> 
+  </ul>
+</nav>
+
+
+  </header>
+
+  <section class="hero">
+  <h2>Delicious Food Delivered To You 🍕🍔🍣</h2>
+  <p>Order from your favorite restaurants & get food at your doorstep.</p>
+  <a href="payment.html">
+    <button class="btn">Order Now</button>
+  </a>
+</section>
+
+
+  <section class="featured">
+    <h2>Popular Dishes</h2>
+    <div class="food-grid">
+      <div class="food-card">
+        <img src="images/pizza.jpg" alt="Pizza">
+        <h3>Pizza</h3>
+        <p>Cheesy goodness topped with fresh veggies.</p>
+        <span>$10</span>
+         <button onclick="addToCart('Pizza', 10)">Add to Cart</button>
+      </div>
+      <div class="food-card">
+        <img src="images/burger.jpg" alt="Burger">
+        <h3>Burger</h3>
+        <p>Juicy beef patty with crispy fries.</p>
+        <span>$8</span>
+         <button onclick="addToCart('Burger', 8)">Add to Cart</button>
+      </div>
+      <div class="food-card">
+        <img src="images/sushi.jpg" alt="Sushi">
+        <h3>Sushi</h3>
+        <p>Freshly rolled sushi with soy sauce.</p>
+        <span>$12</span>
+         <button onclick="addToCart('Sushi', 12)">Add to Cart</button>
+      </div>
+
+       <div class="food-card">
+        <img src="images/Dosa.jpg" alt="Crispy Dosa">
+        <h3>Crispy Dosa</h3>
+        <p>Crispy Dosa with Chutny and Sambar.</p>
+        <span>$15</span>
+         <button onclick="addToCart('Crispy Dosa', 15)">Add to Cart</button>
+      </div>
+      <div class="food-card">
+        <img src="images/idly.jpg" alt="idly">
+        <h3>Soft Idly</h3>
+        <p>Soft Idly  with Chutny and Sambar.</p>
+        <span>$14</span>
+         <button onclick="addToCart('idly', 14)">Add to Cart</button>
+      </div>
+
+      <div class="food-card">
+        <img src="images/Biriyani.webp" alt="biriyani">
+        <h3>Biriyani</h3>
+        <p>Flavourful Chicken Biriyani.</p>
+        <span>$20</span>
+         <button onclick="addToCart('biriyani', 20)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+  <script>
+    function addToCart(name, price) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name, price });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(name + " added to cart!");
+    }
+  </script>
+</body>
+</html>

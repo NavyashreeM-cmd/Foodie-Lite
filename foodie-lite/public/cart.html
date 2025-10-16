@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .proceed-link {
+    text-decoration: none;
+  }
+
+  .proceed-btn {
+    background: linear-gradient(135deg, #28a745, #218838);
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+  }
+
+  .proceed-btn:hover {
+    background: linear-gradient(135deg, #218838, #1e7e34);
+    transform: scale(1.05);
+    box-shadow: 0px 6px 10px rgba(0, 0, 0, 0.3);
+  }
+
+  .proceed-btn:active {
+    transform: scale(0.97);
+  }
+    
+    .cart-container {
+      width: 80%;
+      margin: 20px auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+    }
+    th {
+      background: #f8f8f8;
+    }
+    .checkout-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #28a745;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .checkout-btn:hover {
+      background: #218838;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cart-container">
+    <h2>Your Cart</h2>
+    <table id="cartTable">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Price ($)</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <h3 id="total">Total: $0</h3>
+   
+  <a href="payment.html" class="proceed-link">
+  <button class="proceed-btn">Proceed to Payment</button>
+</a>
+
+
+</a>
+  </div>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let tbody = document.querySelector("#cartTable tbody");
+    let total = 0;
+
+    cart.forEach(item => {
+      let row = `<tr><td>${item.name}</td><td>${item.price}</td></tr>`;
+      tbody.innerHTML += row;
+      total += item.price;
+    });
+
+    document.getElementById("total").innerText = "Total: $" + total;
+
+    function proceedToPayment() {
+      alert("Redirecting to payment gateway (UPI, Netbanking, Card)...");
+      // Here you can integrate Razorpay/PayPal/Stripe
+    }
+  </script>
+
+</body>
+</html>
